@@ -1,0 +1,6 @@
+{
+  "name": "Dipika Electronic Center",
+  "description": "My Business Manager — Complete import, export, inventory, accounting, AD/BS calendar, and customer bill management application for Nepal.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

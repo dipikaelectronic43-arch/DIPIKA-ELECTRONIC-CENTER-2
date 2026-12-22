@@ -1,0 +1,1372 @@
+# MASTER PROJECT PROMPT
+# MY BUSINESS MANAGER
+## COMPLETE IMPORT, EXPORT, INVENTORY, ACCOUNTING AND CUSTOMER BILL MANAGEMENT APPLICATION
+
+Act as a senior Flutter developer, full-stack engineer, database architect, accounting software specialist, UI/UX designer, security engineer and Android build engineer.
+
+Your task is to design, develop, test and deliver a complete, professional, real-world business management application named:
+
+# MY BUSINESS MANAGER
+
+I own an import and export business in Nepal. I need a private mobile application to manage my entire business, including imports, exports, sales, purchases, customers, suppliers, inventory, invoices, bills, payments, income, expenses, accounting and financial reports.
+
+The application must work on Android and iPhone using one centralized business account and database.
+
+I also require automatic Google Drive backup and an actual installable Android DEBUG APK.
+
+IMPORTANT: Build a real working application, not just a visual prototype. All buttons, forms, calculations, uploads, database operations, reports, invoices, synchronization and backup functions must work.
+
+---
+
+# 1. APPLICATION INFORMATION
+
+Application Name: My Business Manager
+
+Application Type: Import, Export, Inventory, Accounting and Business Management.
+
+Target Platforms:
+- Android.
+- iOS.
+
+Primary Currency: Nepalese Rupees (NPR / Rs.).
+
+Timezone: Asia/Kathmandu (UTC+05:45).
+
+Calendar Systems:
+- Gregorian Calendar (AD).
+- Bikram Sambat Calendar (BS).
+
+Language:
+- English initially.
+- Architecture ready for Nepali language support.
+
+Design:
+- Premium and professional.
+- Modern mobile-first interface.
+- Blue, white and subtle grey theme.
+- Light and dark modes.
+- Attractive financial cards and charts.
+- Simple navigation.
+- Responsive and touch-friendly controls.
+
+Allow customization of business name, logo, address, PAN/VAT information, contact details and invoice settings.
+
+---
+
+# 2. MAIN BUSINESS DASHBOARD
+
+Create a professional dashboard displaying:
+
+Financial summary:
+1. Total Imports.
+2. Total Sales.
+3. Total Purchases.
+4. Total Income.
+5. Total Expenses.
+6. Gross Profit.
+7. Net Profit.
+8. Total Loss.
+9. Total Receivables.
+10. Total Payables.
+11. Cash Balance.
+12. Bank Balance.
+13. Total Stock Value.
+14. Total Customers.
+15. Total Suppliers.
+
+Additional dashboard features:
+- Daily, monthly and yearly business summaries.
+- Monthly import chart.
+- Monthly sales chart.
+- Income and expense chart.
+- Profit and loss chart.
+- Recent transactions.
+- Upcoming payments.
+- Overdue payments.
+- Recent sales invoices.
+- Recent purchase bills.
+- Google Drive backup status.
+- Current AD and BS dates.
+
+Date filters:
+- Today.
+- This Week.
+- This Month.
+- This Year.
+- Custom Date Range.
+
+Automatically update dashboard figures whenever a transaction changes.
+
+Allow customization of dashboard cards, visibility and layout.
+
+---
+
+# 3. SEPARATE CUSTOMER DASHBOARD
+
+Create an independent Customer Dashboard.
+
+Display:
+- Total Customers.
+- Total Sales.
+- Total Amount Received.
+- Total Outstanding Receivables.
+- Customers with Pending Payments.
+- Fully Paid Customers.
+- Recent Customer Transactions.
+- Customer-Wise Sales Chart.
+- Monthly Customer Sales.
+- Customer Payment History.
+
+Customer information:
+- Customer Name.
+- Contact Person.
+- Phone Number.
+- Address.
+- PAN Number.
+- Email Address.
+- Opening Balance.
+- Notes.
+
+Customer management:
+- Add, edit and delete customers.
+- Search and filter customers.
+- View individual customer profiles.
+- Save multiple contact details where required.
+- Prevent duplicate customer accounts.
+
+Each customer must have an individual ledger showing:
+- Transaction Date.
+- Invoice Number.
+- Sales Amount.
+- Payments Received.
+- Debit.
+- Credit.
+- Remaining Balance.
+- Running Balance.
+
+Customer account features:
+- Total Sales.
+- Total Payments.
+- Remaining Receivables.
+- Complete Sales History.
+- All Sales Invoices.
+- Payment History.
+- Partial Payments.
+- Customer-Wise Profit.
+- Payment Due Dates.
+- Payment Reminders.
+
+Allow customer statements to be downloaded as PDF and Excel.
+
+Automatically update customer balances after every sale, payment, return or adjustment.
+
+---
+
+# 4. SEPARATE SUPPLIER DASHBOARD
+
+Create an independent Supplier Dashboard.
+
+Display:
+- Total Suppliers.
+- Total Purchases.
+- Total Amount Paid.
+- Outstanding Payables.
+- Suppliers with Pending Payments.
+- Fully Paid Suppliers.
+- Recent Supplier Transactions.
+- Supplier-Wise Purchase Chart.
+- Monthly Purchase Summary.
+
+Supplier information:
+- Supplier Name.
+- Contact Person.
+- Phone Number.
+- Address.
+- PAN Number.
+- Email.
+- Opening Balance.
+- Notes.
+
+Each supplier must have an individual ledger showing:
+- Date.
+- Purchase Bill Number.
+- Purchase Amount.
+- Payments Made.
+- Debit.
+- Credit.
+- Remaining Balance.
+- Running Balance.
+
+Additional features:
+- Purchase history.
+- Payment history.
+- Partial payments.
+- Purchase returns.
+- Due dates.
+- Payment reminders.
+- PDF and Excel supplier statements.
+
+Automatically update supplier balances.
+
+---
+
+# 5. CENTRALIZED PARTY MANAGEMENT
+
+Create one centralized Party Management system.
+
+Party types:
+- Customers.
+- Suppliers.
+- Importers.
+- Exporters.
+- Other Business Parties.
+
+Allow one party to be both a customer and supplier.
+
+Avoid duplicate accounts.
+
+Each party must have:
+- Individual profile.
+- Opening Balance.
+- Debit.
+- Credit.
+- Transaction History.
+- Payment History.
+- Receivables.
+- Payables.
+- Running Balance.
+
+Provide PDF and Excel party statements.
+
+---
+
+# 6. IMPORT MANAGEMENT
+
+Create a dedicated Import Management module.
+
+Import form:
+- Supplier Name.
+- Supplier Invoice Number.
+- Bill Date.
+- AD Date.
+- BS Date.
+- Product Name.
+- Product Description.
+- Product Code.
+- Quantity.
+- Unit.
+- Purchase Rate.
+- Subtotal.
+- Discount.
+- Transportation Charges.
+- Customs Charges.
+- Shipping Charges.
+- Other Expenses.
+- Total Import Cost.
+- Paid Amount.
+- Remaining Due.
+- Payment Method.
+- Payment Status.
+- Original Bill Image/PDF.
+- Notes.
+
+Features:
+- Multiple products per purchase bill.
+- Multiple bills per supplier.
+- Multiple bill attachments.
+- Edit and search import records.
+- Automatic supplier ledger updates.
+- Automatic inventory updates.
+- Automatic landed-cost calculation.
+- Partial payments.
+- Purchase returns.
+- Search by supplier, product, bill number, amount or date.
+
+---
+
+# 7. SALES AND EXPORT MANAGEMENT
+
+Create a dedicated Sales and Export Management module.
+
+Sales form:
+- Customer Name.
+- Customer Address.
+- Customer PAN.
+- Invoice Number.
+- Product Name.
+- Product Description.
+- Quantity.
+- Selling Rate.
+- Subtotal.
+- Discount.
+- Additional Charges.
+- Grand Total.
+- Paid Amount.
+- Remaining Balance.
+- Payment Method.
+- Payment Due Date.
+- Bill Date.
+- AD Date.
+- BS Date.
+- Original Bill Image/PDF.
+- Notes.
+
+Features:
+- Multiple products in one sales bill.
+- Select existing customers.
+- Create new customers.
+- Retrieve product information and selling prices from inventory.
+- Automatic calculations.
+- Automatic customer ledger updates.
+- Automatic stock reduction.
+- Partial payments.
+- Sales returns.
+- Sales search and filtering.
+- Download sales statements.
+
+Every sale must be connected to its customer, invoice, payment record and inventory transactions.
+
+---
+
+# 8. PRODUCT INVENTORY MANAGEMENT
+
+Create a professional inventory module.
+
+Product information:
+- Product Name.
+- SKU/Product Code.
+- Category.
+- Brand.
+- Model Number.
+- Description.
+- Unit.
+- Purchase Price.
+- Selling Price.
+- Available Quantity.
+- Minimum Stock Level.
+- Total Stock Value.
+- Main Product Image.
+- Additional Product Images.
+
+PRODUCT IMAGE MANAGEMENT:
+
+Allow the owner to:
+- Take product pictures using the phone camera.
+- Upload images from the phone gallery.
+- Add multiple images per product.
+- Select a main image.
+- Replace or delete images.
+- Preview and zoom images.
+- Crop images where supported.
+
+Display inventory in:
+1. Image-based grid view.
+2. Detailed list view.
+
+Each product card should display:
+- Product Image.
+- Product Name.
+- SKU.
+- Available Stock.
+- Purchase Price.
+- Selling Price.
+- Stock Value.
+
+Product detail screen:
+- Large product image.
+- Swipeable image gallery.
+- Product description.
+- Current stock.
+- Purchase history.
+- Sales history.
+- Product-wise profit.
+- Related import bills.
+- Related sales invoices.
+- Stock adjustments.
+
+Automatic stock management:
+- Increase stock after purchases.
+- Decrease stock after sales.
+- Update stock after returns.
+- Manual stock adjustments.
+- Low-stock alerts.
+- Out-of-stock alerts.
+- Prevent negative stock unless explicitly enabled.
+
+Synchronize and back up all product images.
+
+---
+
+# 9. PROFESSIONAL SALES INVOICE GENERATOR
+
+Create a professional sales invoice generator.
+
+Allow invoice creation using:
+- Purchaser Name.
+- Purchaser Address.
+- Purchaser PAN.
+- Invoice Number.
+- Bill Date.
+- AD Date.
+- BS Date.
+- Product.
+- Quantity.
+- Rate.
+- Discount.
+- Subtotal.
+- Grand Total.
+- Paid Amount.
+- Remaining Amount.
+- Payment Method.
+- Remarks.
+
+Features:
+- Automatically generate unique invoice numbers.
+- Allow invoice number editing with duplicate validation.
+- Add multiple products.
+- Select products from inventory.
+- Automatically retrieve product prices.
+- Automatically calculate totals.
+- Automatically calculate remaining balance.
+- Convert total amount into words.
+- Generate professional PDF invoices.
+- Download invoices.
+- Print invoices.
+- Share invoices.
+
+Invoice must display:
+- Business Logo.
+- Business Name.
+- Business Address.
+- PAN Number.
+- VAT Registration Number, if applicable.
+- Contact Number.
+- Invoice Number.
+- AD Date.
+- BS Date.
+- Purchaser Details.
+- Product Details.
+- Quantity.
+- Rate.
+- Discount.
+- Applicable Tax.
+- Grand Total.
+- Amount in Words.
+- Amount Paid.
+- Remaining Due.
+- Payment Status.
+
+Support configurable PAN and VAT invoice templates according to applicable Nepal tax requirements and the business's registration.
+
+Never label an ordinary PAN invoice as a VAT invoice.
+
+---
+
+# 10. CUSTOMER SALES BILL CREATION, PDF GENERATION AND DIRECT SHARING
+
+This is an important integrated feature.
+
+Develop a complete Customer Sales Bill Generator that creates professional sales bills for every customer purchase.
+
+## 10.1 Create a Sales Bill
+
+Automatically generate a unique bill/invoice number.
+
+Every bill must include:
+
+Business information:
+- Store/Business Name prominently at the top.
+- Business Logo.
+- Business Address.
+- Contact Number.
+- PAN Number or VAT Registration Number, as applicable.
+
+Purchase information:
+- Unique Invoice/Bill Number.
+- Purchase Date in AD.
+- Purchase Date in BS.
+- Customer Name.
+- Customer Phone Number.
+- Customer Address, if available.
+
+Product and payment information:
+- Product Names.
+- Product Quantities.
+- Unit Prices.
+- Discounts.
+- Applicable Taxes.
+- Subtotal.
+- Grand Total.
+- Amount Paid.
+- Remaining Due.
+- Payment Method.
+- Payment Status.
+
+Allow the owner to:
+- Preview the bill.
+- Edit the bill before saving.
+- Save the bill.
+- Download the bill as PDF.
+- Print the bill.
+- Share the bill.
+
+Use a professional invoice design suitable for business records and customer delivery.
+
+## 10.2 Direct Bill Sharing
+
+After generating and saving a sales bill, display sharing options.
+
+### WhatsApp
+Allow sharing the generated PDF bill through WhatsApp with the selected customer's phone number.
+
+### Email
+Allow sharing the bill through email using the customer's saved email address.
+
+Support available email integrations or the device's email application.
+
+### Facebook Messenger
+Allow sharing the PDF bill through Facebook Messenger using supported sharing functionality.
+
+### Phone Number
+Allow the owner to enter or select a customer's phone number and share the invoice using available phone-sharing applications.
+
+### Other Applications
+Support the mobile phone's native sharing menu.
+
+Allow sharing through other installed applications.
+
+IMPORTANT:
+- Use official sharing integrations and supported mobile sharing functionality.
+- Attach the actual generated PDF, not just a screenshot of the bill.
+- Preselect the customer's contact information where supported.
+- Do not claim a bill was sent or delivered unless the application or integration provides confirmation.
+- If an application cannot confirm delivery, show that sharing was initiated rather than claiming delivery.
+
+## 10.3 Customer Contact Management
+
+Save customer contact information in the customer profile.
+
+Include:
+- Customer Name.
+- Phone Number.
+- Alternative Phone Number.
+- Email Address.
+- Address.
+
+Allow the owner to:
+- Select an existing customer.
+- Enter a new customer.
+- Automatically retrieve saved contact details.
+- Edit contact information before sharing.
+- Share previous bills again.
+
+## 10.4 Bill History and Tracking
+
+Save every generated bill in:
+- Customer Profile.
+- Customer Ledger.
+- Sales History.
+- Invoice History.
+
+Provide search by:
+- Invoice Number.
+- Customer Name.
+- Customer Phone Number.
+- Purchase Date.
+- Amount.
+
+Allow:
+- View previous bills.
+- Download previous bills.
+- Print previous bills.
+- Reshare previous bills.
+- Track payment status.
+- Track outstanding balances.
+- Record partial payments.
+- View payment history.
+
+Preserve original saved invoice details.
+
+If an invoice needs correction, maintain an appropriate revision or audit history. Do not silently alter finalized accounting records.
+
+Include generated PDFs in secure storage, Google Drive backup and cross-device synchronization.
+
+## 10.5 Professional Bill Design
+
+Generate clean, professional, mobile-friendly PDF invoices.
+
+Requirements:
+- Business name prominently displayed.
+- Business logo.
+- PAN/VAT information.
+- Unique invoice number.
+- Purchase date in AD and BS.
+- Customer information.
+- Product details.
+- Quantity and rate.
+- Discount and tax details.
+- Grand total.
+- Amount paid.
+- Remaining due.
+- Payment status.
+
+All amounts must be in NPR.
+
+Support printing on standard paper sizes and easy viewing on mobile phones.
+
+Allow the owner to customize the invoice template without changing existing saved invoices.
+
+---
+
+# 11. BILL IMAGE AND DOCUMENT MANAGEMENT
+
+Create a dedicated Bill Management module.
+
+Support:
+- Import Bills.
+- Sales Bills.
+- Expense Receipts.
+- Payment Receipts.
+- Other Documents.
+
+Supported formats:
+- JPG.
+- JPEG.
+- PNG.
+- PDF.
+
+Features:
+- Camera scanning.
+- Gallery upload.
+- Multiple attachments.
+- Preview and zoom.
+- Download.
+- Share.
+- Search by party, invoice number, amount or date.
+- Secure file storage.
+
+Optional OCR integration can extract:
+- Party Name.
+- Bill Number.
+- Bill Date.
+- Amount.
+- Tax Amount.
+- Product Details.
+
+Always allow manual review and correction before saving extracted information.
+
+Preserve original documents.
+
+---
+
+# 12. INCOME MANAGEMENT
+
+Create an Income Management section.
+
+Default categories:
+- Product Sales.
+- Business Income.
+- Commission.
+- Other Receipts.
+- Other Income.
+
+Allow custom categories.
+
+Each income entry must include:
+- Category.
+- Description.
+- Amount.
+- Party Name.
+- Date.
+- AD Date.
+- BS Date.
+- Payment Method.
+- Cash/Bank Account.
+- Receipt Image.
+- Notes.
+
+Automatically update income reports.
+
+Do not count customer payment receipts twice as sales revenue.
+
+---
+
+# 13. EXPENSE MANAGEMENT
+
+Create an Expense Management section.
+
+Default categories:
+- Transportation.
+- Customs.
+- Shipping.
+- Rent.
+- Salary.
+- Electricity.
+- Internet.
+- Office Expenses.
+- Bank Charges.
+- Maintenance.
+- Packaging.
+- Marketing.
+- Other Expenses.
+
+Allow custom categories.
+
+Each expense must include:
+- Category.
+- Description.
+- Amount.
+- Party Name.
+- Bill Number.
+- Date.
+- AD Date.
+- BS Date.
+- Payment Method.
+- Cash/Bank Account.
+- Receipt Image/PDF.
+- Notes.
+
+Allow editing, deleting, filtering and exporting expenses.
+
+Avoid double-counting import expenses already included in inventory landed cost.
+
+---
+
+# 14. AUTOMATIC ACCOUNTING AND PROFIT/LOSS
+
+Build a reliable accounting calculation system.
+
+Calculate:
+- Total Sales Revenue.
+- Net Sales.
+- Total Purchases.
+- Cost of Goods Sold.
+- Gross Profit.
+- Operating Expenses.
+- Net Profit.
+- Net Loss.
+- Monthly Profit.
+- Yearly Profit.
+- Product-Wise Profit.
+- Customer-Wise Profit.
+- Supplier-Wise Purchases.
+- Outstanding Receivables.
+- Outstanding Payables.
+
+Accounting formulas:
+
+Gross Profit = Net Sales - Cost of Goods Sold.
+
+Net Profit = Gross Profit - Operating Expenses.
+
+Accounting rules:
+- Do not count inventory purchases as operating expenses.
+- Use weighted average inventory cost consistently.
+- Do not count customer payments as new revenue.
+- Do not count supplier payments as new expenses.
+- Separate cash movements from actual income and expenses.
+- Support opening balances.
+- Support partial payments.
+- Support purchase returns.
+- Support sales returns.
+- Support discounts.
+- Support financial adjustments.
+
+All financial reports must be calculated from actual recorded transactions.
+
+Use auditable accounting entries and prevent duplicate postings.
+
+---
+
+# 15. CASH AND BANK MANAGEMENT
+
+Create separate cash and bank account management.
+
+Features:
+- Cash Account.
+- Bank Account.
+- Multiple Bank Accounts.
+- Opening Balance.
+- Payments Received.
+- Payments Made.
+- Bank Deposits.
+- Bank Withdrawals.
+- Transfers.
+- Current Balance.
+
+Link payments to relevant transactions and invoices.
+
+Transfers between the owner's accounts must not be treated as revenue or expenses.
+
+---
+
+# 16. AUTOMATIC DAILY AD AND BS CALENDAR UPDATE
+
+Implement an automatic calendar system using Nepal Standard Time.
+
+Timezone: Asia/Kathmandu (UTC+05:45).
+
+Automatically detect and update:
+- Current AD Date.
+- Current BS Date.
+- Day.
+- Month.
+- Year.
+- Weekday.
+
+Update:
+- When application opens.
+- When application resumes.
+- At Nepal midnight if the app remains running.
+- When timezone information changes.
+
+Must work offline.
+
+Display both dates on the main dashboard.
+
+Transaction date features:
+- Automatically prefill current AD date.
+- Automatically calculate corresponding BS date.
+- Allow manual selection of historical dates.
+- Allow selecting either calendar.
+- Automatically update the corresponding date when one is changed.
+
+IMPORTANT:
+Daily date updates must never modify previously saved historical transactions or invoices.
+
+Use a reliable Nepal BS/AD conversion library and verified calendar data.
+
+Calendar features:
+- AD Calendar.
+- BS Calendar.
+- Daily View.
+- Weekly View.
+- Monthly View.
+- Transaction Calendar.
+- Import Dates.
+- Sales Dates.
+- Payment Dates.
+- Expense Dates.
+- Due Dates.
+- Business Reminders.
+
+Where reliable data is available, display Nepal public holidays and festivals separately from transaction records.
+
+---
+
+# 17. GOOGLE DRIVE ONLINE BACKUP
+
+Connect my personal Google account for secure backup.
+
+Create a dedicated folder:
+
+My Business App Backup
+
+Back up:
+- Import Records.
+- Sales Records.
+- Customer Accounts.
+- Supplier Accounts.
+- Party Ledgers.
+- Product Records.
+- Product Images.
+- Bill Images.
+- PDF Invoices.
+- Expense Records.
+- Income Records.
+- Payment Records.
+- Inventory Records.
+- Cash and Bank Records.
+- Reports.
+- AD/BS Dates.
+- Application Settings.
+
+Automatic backup:
+- Daily Backup.
+- Backup after important changes.
+- Manual Backup Now.
+- Last Successful Backup Date and Time.
+- Backup Status.
+- Failed Backup Notification.
+- Automatic Retry.
+- Backup History.
+- Multiple Recovery Points.
+
+Restore:
+- Sign in using authorized Google account.
+- Connect Google Drive.
+- Select Restore Backup.
+- Preview backup contents.
+- Confirm restoration.
+- Restore business records, bills, images, invoices, ledgers and settings.
+
+Never silently overwrite newer information.
+
+Security:
+- Secure Google OAuth.
+- Never store Google password.
+- Minimum necessary Drive permissions.
+- Encrypted backup data.
+- Backup integrity verification.
+- Multiple backup versions.
+- Never delete older backups without confirmation.
+
+Google Drive must be a genuine backup destination, not a visual-only button.
+
+---
+
+# 18. ANDROID AND IPHONE SYNCHRONIZATION
+
+Build the application for Android and iOS.
+
+Use the same authorized business account on both devices.
+
+Requirements:
+- Same centralized database.
+- Same business records.
+- Same customers.
+- Same suppliers.
+- Same bills.
+- Same invoices.
+- Same inventory.
+- Same reports.
+- Same AD/BS calendar.
+- Same payment records.
+
+An import entered on Android must appear on iPhone after synchronization.
+
+An invoice created on iPhone must appear on Android.
+
+Implement:
+- Centralized cloud database.
+- Offline local storage.
+- Two-way synchronization.
+- Conflict resolution.
+- Duplicate prevention.
+- Safe synchronization queues.
+
+Never delete unsynchronized records.
+
+---
+
+# 19. OFFLINE FUNCTIONALITY
+
+The app must work without internet.
+
+Allow offline:
+- Adding imports.
+- Adding sales.
+- Creating invoices.
+- Adding expenses.
+- Adding income.
+- Adding parties.
+- Recording payments.
+- Updating inventory.
+- Viewing previously synchronized data.
+- Capturing and attaching bill images.
+
+When internet returns:
+- Automatically synchronize transactions.
+- Upload pending documents.
+- Perform pending backups.
+- Resolve conflicts safely.
+- Avoid duplicate entries.
+
+Display clear statuses:
+- Online.
+- Offline.
+- Syncing.
+- Backup Pending.
+- Backup Successful.
+- Backup Failed.
+
+---
+
+# 20. REPORTS AND EXPORT
+
+Create a dedicated Reports section.
+
+Include:
+1. Import Report.
+2. Sales Report.
+3. Customer Report.
+4. Supplier Report.
+5. Party Ledger.
+6. Receivables Report.
+7. Payables Report.
+8. Income Report.
+9. Expense Report.
+10. Profit and Loss Report.
+11. Inventory Report.
+12. Product-Wise Profit.
+13. Cash Report.
+14. Bank Report.
+15. Monthly Report.
+16. Yearly Report.
+17. AD/BS Date-Wise Report.
+18. Bill Register.
+19. Customer Invoice Register.
+20. Payment History Report.
+
+Filters:
+- Daily.
+- Monthly.
+- Yearly.
+- Custom Date Range.
+- AD Date.
+- BS Date.
+- Party.
+- Product.
+- Category.
+
+Export formats:
+- PDF.
+- Excel.
+- CSV.
+
+---
+
+# 21. REMINDERS AND NOTIFICATIONS
+
+Create notifications for:
+- Customer Payment Due.
+- Supplier Payment Due.
+- Overdue Payments.
+- Upcoming Due Dates.
+- Low Inventory.
+- Backup Failure.
+- Backup Completion.
+- Synchronization Failure.
+
+Support local mobile notifications.
+
+Allow enabling and disabling notification categories.
+
+---
+
+# 22. APPLICATION NAVIGATION
+
+Create simple mobile navigation.
+
+Bottom Navigation:
+1. Dashboard.
+2. Imports.
+3. Sales.
+4. Parties.
+5. More.
+
+MORE SECTION:
+- Customer Dashboard.
+- Supplier Dashboard.
+- Inventory.
+- Income.
+- Expenses.
+- Cash & Bank.
+- Bills.
+- Calendar.
+- Reports.
+- Backup & Restore.
+- Settings.
+
+Add a prominent floating Add button.
+
+Quick Actions:
+- New Import.
+- New Sales Bill.
+- New Customer.
+- New Supplier.
+- New Product.
+- New Expense.
+- New Income.
+- New Payment.
+
+Inside the Sales section, provide quick access to:
+- Create Sales Bill.
+- Invoice History.
+- Share Previous Invoice.
+- Customer Payment Records.
+
+---
+
+# 23. BUSINESS SETTINGS
+
+Allow customization of:
+- Business Name.
+- Business Logo.
+- Business Address.
+- PAN Number.
+- VAT Number, if applicable.
+- Phone Number.
+- Email.
+- Default Currency.
+- Invoice Prefix.
+- Invoice Number Format.
+- Date Display Format.
+- Default Payment Method.
+- Financial Year.
+- Tax Settings.
+- Invoice Templates.
+- Backup Settings.
+- Notification Settings.
+- Theme Settings.
+
+Allow business information to be updated without silently changing historical invoice snapshots.
+
+Allow separate PAN and VAT invoice template configurations according to the business's applicable registration.
+
+---
+
+# 24. SECURITY AND PRIVACY
+
+Implement private owner-only access.
+
+Features:
+- Secure Login.
+- Google Sign-In.
+- App PIN.
+- Fingerprint Authentication where supported.
+- Face ID where supported.
+- Secure Session Management.
+- Encrypted Backup.
+- Secure File Storage.
+- Database Access Rules.
+- Transaction Editing History.
+- Delete Confirmation.
+- Secure Restore.
+
+Never expose financial information through public links.
+
+Use secure storage for sensitive authentication tokens and credentials.
+
+---
+
+# 25. TECHNICAL ARCHITECTURE
+
+Preferred technology:
+
+Mobile:
+Flutter.
+
+Database:
+Supabase PostgreSQL or equivalent reliable cloud database.
+
+Offline Storage:
+SQLite.
+
+Authentication:
+Secure Authentication and Google Sign-In.
+
+Cloud Backup:
+Google Drive API.
+
+Calendar:
+Reliable Nepal BS/AD Conversion Library.
+
+PDF:
+Professional invoice and report generation.
+
+File Storage:
+Secure Cloud Storage and Local Offline Cache.
+
+OCR:
+Optional OCR integration.
+
+Architecture must support:
+- Android.
+- iOS.
+- Centralized Database.
+- Offline Functionality.
+- Two-Way Synchronization.
+- Google Drive Backup.
+- Reliable Date Conversion.
+- Accurate Accounting.
+- PDF Invoice Generation.
+- Native Mobile File Sharing.
+
+If the development environment does not directly support Flutter, create a complete Flutter source project using an appropriate development environment. Do not silently replace the requested native mobile app with a web-only mockup.
+
+---
+
+# 26. ANDROID DEBUG APK GENERATION
+
+I specifically require an actual installable Android DEBUG APK.
+
+Application Name:
+My Business Manager.
+
+Android Application ID:
+com.mybusiness.manager
+
+Configure:
+- Android SDK.
+- Gradle.
+- Required Android Permissions.
+- Internet Access.
+- Camera Access.
+- Gallery Access.
+- File Access as Required.
+- Google Authentication.
+- Backend Configuration.
+- PDF Support.
+- Image Upload.
+- Native PDF Sharing.
+
+For Flutter, execute:
+
+flutter pub get
+
+flutter analyze
+
+flutter build apk --debug
+
+Expected APK:
+
+build/app/outputs/flutter-apk/app-debug.apk
+
+For native Android:
+
+./gradlew assembleDebug
+
+Verify:
+- APK file exists.
+- File is not empty.
+- APK is valid.
+- App installs.
+- App launches.
+- Main screens open.
+- Database operations work.
+
+Provide the actual downloadable APK.
+
+Never claim an APK has been generated unless the build actually succeeds.
+
+If direct compilation is unavailable, provide complete source code and a working GitHub Actions workflow to build the APK.
+
+---
+
+# 27. TESTING AND QUALITY ASSURANCE
+
+Test all major modules.
+
+Testing checklist:
+- Main Dashboard.
+- Customer Dashboard.
+- Supplier Dashboard.
+- Party Management.
+- Import Management.
+- Sales Management.
+- Inventory.
+- Product Image Uploads.
+- Bill Attachments.
+- Sales Invoice Generation.
+- Customer Bill PDF Generation.
+- WhatsApp Sharing.
+- Email Sharing.
+- Messenger Sharing.
+- Native Phone Sharing.
+- Customer Contact Retrieval.
+- Invoice History.
+- Previous Invoice Resharing.
+- Income.
+- Expenses.
+- Profit and Loss.
+- Partial Payments.
+- Cash and Bank.
+- AD/BS Conversion.
+- Automatic Daily Date Updates.
+- Calendar.
+- Offline Operations.
+- Synchronization.
+- Google Drive Backup.
+- Google Drive Restoration.
+- PDF Export.
+- Excel Export.
+- Android Installation.
+
+Test:
+- Historical dates.
+- Nepali New Year transitions.
+- Invoice number uniqueness.
+- Partial payment calculations.
+- Stock calculations.
+- Customer ledger calculations.
+- Backup recovery on a clean installation.
+- Sharing on supported mobile applications.
+
+Do not claim that an untested feature is working.
+
+---
+
+# 28. FINAL DELIVERABLES
+
+Deliver:
+
+1. Complete Application Source Code.
+2. Actual Android Debug APK.
+3. Downloadable APK Link.
+4. Complete Database Structure.
+5. Backend Setup Instructions.
+6. Google Account Connection Instructions.
+7. Google Drive Backup Instructions.
+8. Restore Instructions.
+9. Installation Instructions.
+10. Testing Report.
+11. Implemented Feature List.
+12. External Credentials and Setup Requirements.
+13. Sales Invoice Template.
+14. Customer Bill PDF Generation.
+15. Bill Sharing Integration.
+16. Android and iOS Synchronization Instructions.
+
+If the environment cannot compile the APK directly, configure a GitHub Actions workflow that builds the actual Debug APK and provides it as a downloadable artifact.
+
+---
+
+# FINAL PROJECT INSTRUCTION
+
+BUILD MY BUSINESS MANAGER AS A COMPLETE, PROFESSIONAL, REAL-WORLD BUSINESS MANAGEMENT APPLICATION.
+
+Do not stop after creating the design.
+
+Do not deliver only a prototype.
+
+Do not create fake financial calculations.
+
+Do not create fake Google Drive backup buttons.
+
+Do not create fake synchronization.
+
+Do not hardcode dates.
+
+Do not use sample data as actual business records.
+
+Do not create invoices that are disconnected from actual sales transactions.
+
+All modules must connect to the same database and update their financial calculations automatically.
+
+All sales invoices must be linked to the relevant customer, transaction, ledger and payment records.
+
+All generated PDF bills must be securely saved and available for downloading, printing and sharing.
+
+PRIORITY ORDER:
+
+1. Accurate Business Accounting.
+2. Import and Sales Management.
+3. Customer and Supplier Dashboards.
+4. Individual Party Ledgers.
+5. Inventory with Product Images.
+6. Professional Sales Invoice Generation.
+7. Customer Sales Bill Creation and Sharing.
+8. Correct Automatic AD/BS Calendar.
+9. Google Drive Backup and Recovery.
+10. Android and iOS Compatibility.
+11. Offline Functionality.
+12. Actual Android Debug APK Generation.
+
+Start by building the complete application architecture, database and mobile user interface.
+
+Then implement each module, connect the backend, integrate invoice generation and sharing, test all integrations, and generate the actual Android Debug APK.
+
+My ultimate goal is to manage my entire import/export business from my Android and iPhone, with professional customer bills, secure Google Drive backup, automatic synchronization and accurate accounting.
+
+Make this application reliable enough for daily business operations in Nepal.

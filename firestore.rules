@@ -1,0 +1,422 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(businessId) {
+      return isVerifiedEmail() && request.auth.uid == businessId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptNum(data, key) {
+      return !(key in data) || (data[key] is number);
+    }
+
+    function isNonNegNum(val) {
+      return val is number && val >= 0;
+    }
+
+    function isValidSettings(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.businessName is string && data.businessName.size() >= 1 && data.businessName.size() <= 160
+        && data.taxMode in ['pan', 'vat']
+        && data.currency is string && data.currency.size() <= 10
+        && data.invoicePrefix is string && data.invoicePrefix.size() >= 1 && data.invoicePrefix.size() <= 20
+        && isOptStr(data, 'logoDataUrl', 350000)
+        && isOptStr(data, 'address', 240)
+        && isOptStr(data, 'phone', 40)
+        && isOptStr(data, 'email', 160)
+        && isOptStr(data, 'panNumber', 40)
+        && isOptStr(data, 'vatNumber', 40)
+        && isOptStr(data, 'defaultPaymentMethod', 40)
+        && isOptStr(data, 'financialYear', 20)
+        && isOptStr(data, 'dateDisplay', 10)
+        && isOptStr(data, 'theme', 10)
+        && isOptStr(data, 'pinHash', 128)
+        && isOptStr(data, 'invoiceFooterNote', 400)
+        && isOptNum(data, 'defaultTaxRate')
+        && (!('allowNegativeStock' in data) || data.allowNegativeStock is bool)
+        && (!('customIncomeCategories' in data) || (data.customIncomeCategories is list && data.customIncomeCategories.size() <= 40))
+        && (!('customExpenseCategories' in data) || (data.customExpenseCategories is list && data.customExpenseCategories.size() <= 40))
+        && (!('hiddenDashboardCards' in data) || (data.hiddenDashboardCards is list && data.hiddenDashboardCards.size() <= 30))
+        && (!('notificationPrefs' in data) || data.notificationPrefs is map);
+    }
+
+    function isValidParty(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.roles is list && data.roles.size() >= 1 && data.roles.size() <= 5
+        && data.roles.hasOnly(['customer', 'supplier', 'importer', 'exporter', 'other'])
+        && isNonNegNum(data.openingBalance)
+        && data.openingType in ['receivable', 'payable']
+        && isOptStr(data, 'contactPerson', 120)
+        && isOptStr(data, 'phone', 40)
+        && isOptStr(data, 'altPhone', 40)
+        && isOptStr(data, 'email', 160)
+        && isOptStr(data, 'address', 240)
+        && isOptStr(data, 'panNumber', 40)
+        && isOptStr(data, 'notes', 600);
+    }
+
+    function isValidProduct(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.sku is string && data.sku.size() <= 64
+        && data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 24
+        && isNonNegNum(data.purchasePrice)
+        && isNonNegNum(data.avgCostPrice)
+        && isNonNegNum(data.sellingPrice)
+        && data.quantity is number
+        && isNonNegNum(data.minStockLevel)
+        && isOptStr(data, 'category', 80)
+        && isOptStr(data, 'brand', 80)
+        && isOptStr(data, 'modelNumber', 80)
+        && isOptStr(data, 'description', 800)
+        && isOptStr(data, 'mainImageId', 128)
+        && (!('imageIds' in data) || (data.imageIds is list && data.imageIds.size() <= 12));
+    }
+
+    function isValidAttachment(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.kind in ['product', 'import_bill', 'sales_bill', 'expense_receipt', 'income_receipt', 'payment_receipt', 'other']
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 160
+        && data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 80
+        && data.dataUrl is string && data.dataUrl.size() >= 1 && data.dataUrl.size() <= 750000
+        && data.dateAd is string && data.dateAd.size() <= 12
+        && data.dateBs is string && data.dateBs.size() <= 16
+        && isOptStr(data, 'refId', 128)
+        && isOptStr(data, 'refLabel', 160)
+        && isOptNum(data, 'amount');
+    }
+
+    function isValidImport(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.billNumber is string && data.billNumber.size() >= 1 && data.billNumber.size() <= 64
+        && data.supplierId is string && data.supplierId.size() <= 128
+        && data.supplierName is string && data.supplierName.size() >= 1 && data.supplierName.size() <= 160
+        && data.dateAd is string && data.dateAd.size() <= 12
+        && data.dateBs is string && data.dateBs.size() <= 16
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 50
+        && isNonNegNum(data.totalCost)
+        && isNonNegNum(data.paidAmount)
+        && isNonNegNum(data.dueAmount)
+        && data.status in ['paid', 'partial', 'unpaid']
+        && isOptStr(data, 'dueDateAd', 12)
+        && isOptStr(data, 'paymentMethod', 40)
+        && isOptStr(data, 'accountId', 128)
+        && isOptStr(data, 'notes', 600);
+    }
+
+    function isValidSale(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.invoiceNumber is string && data.invoiceNumber.size() >= 1 && data.invoiceNumber.size() <= 64
+        && data.customerId is string && data.customerId.size() <= 128
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 160
+        && data.dateAd is string && data.dateAd.size() <= 12
+        && data.dateBs is string && data.dateBs.size() <= 16
+        && data.taxMode in ['pan', 'vat']
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 50
+        && isNonNegNum(data.grandTotal)
+        && isNonNegNum(data.paidAmount)
+        && isNonNegNum(data.dueAmount)
+        && data.status in ['paid', 'partial', 'unpaid']
+        && isOptStr(data, 'customerPhone', 40)
+        && isOptStr(data, 'customerEmail', 160)
+        && isOptStr(data, 'customerAddress', 240)
+        && isOptStr(data, 'customerPan', 40)
+        && isOptStr(data, 'dueDateAd', 12)
+        && isOptStr(data, 'paymentMethod', 40)
+        && isOptStr(data, 'accountId', 128)
+        && isOptStr(data, 'notes', 600);
+    }
+
+    function isValidPayment(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.direction in ['in', 'out']
+        && data.partyId is string && data.partyId.size() <= 128
+        && data.accountId is string && data.accountId.size() <= 128
+        && data.amount is number && data.amount > 0
+        && data.dateAd is string && data.dateAd.size() <= 12
+        && data.dateBs is string && data.dateBs.size() <= 16
+        && isOptStr(data, 'partyName', 160)
+        && isOptStr(data, 'refId', 128)
+        && isOptStr(data, 'refNumber', 64)
+        && isOptStr(data, 'method', 40)
+        && isOptStr(data, 'notes', 400);
+    }
+
+    function isValidAccount(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.type in ['cash', 'bank']
+        && data.openingBalance is number
+        && isOptStr(data, 'bankName', 120)
+        && isOptStr(data, 'accountNumber', 60)
+        && isOptStr(data, 'notes', 400);
+    }
+
+    function isValidTransfer(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.fromAccountId is string && data.fromAccountId.size() <= 128
+        && data.toAccountId is string && data.toAccountId.size() <= 128
+        && data.fromAccountId != data.toAccountId
+        && data.amount is number && data.amount > 0
+        && data.dateAd is string && data.dateAd.size() <= 12
+        && data.dateBs is string && data.dateBs.size() <= 16
+        && isOptStr(data, 'notes', 400);
+    }
+
+    function isValidIncome(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 240
+        && data.amount is number && data.amount > 0
+        && data.dateAd is string && data.dateAd.size() <= 12
+        && data.dateBs is string && data.dateBs.size() <= 16
+        && data.accountId is string && data.accountId.size() <= 128
+        && isOptStr(data, 'partyName', 160)
+        && isOptStr(data, 'paymentMethod', 40)
+        && isOptStr(data, 'notes', 400);
+    }
+
+    function isValidExpense(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 240
+        && data.amount is number && data.amount > 0
+        && data.dateAd is string && data.dateAd.size() <= 12
+        && data.dateBs is string && data.dateBs.size() <= 16
+        && data.accountId is string && data.accountId.size() <= 128
+        && isOptStr(data, 'partyName', 160)
+        && isOptStr(data, 'billNumber', 64)
+        && isOptStr(data, 'paymentMethod', 40)
+        && isOptStr(data, 'notes', 400);
+    }
+
+    function isValidReturn(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.kind in ['sales_return', 'purchase_return']
+        && data.refId is string && data.refId.size() <= 128
+        && data.partyId is string && data.partyId.size() <= 128
+        && data.totalAmount is number && data.totalAmount >= 0
+        && data.dateAd is string && data.dateAd.size() <= 12
+        && data.dateBs is string && data.dateBs.size() <= 16
+        && (!('items' in data) || (data.items is list && data.items.size() <= 50))
+        && isOptStr(data, 'reason', 400);
+    }
+
+    function isValidStockAdjustment(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.productId is string && data.productId.size() <= 128
+        && data.delta is number
+        && data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 240
+        && data.dateAd is string && data.dateAd.size() <= 12
+        && data.dateBs is string && data.dateBs.size() <= 16;
+    }
+
+    function isValidAuditLog(data, businessId) {
+      return data.ownerId is string && data.ownerId == businessId
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 64
+        && data.entityType is string && data.entityType.size() >= 1 && data.entityType.size() <= 40
+        && data.entityId is string && data.entityId.size() <= 128
+        && data.summary is string && data.summary.size() <= 400;
+    }
+
+    match /businesses/{businessId} {
+      allow get: if isValidId(businessId) && isOwner(businessId);
+      allow create: if isValidId(businessId) && isOwner(businessId)
+        && isValidSettings(incoming(), businessId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(businessId) && isOwner(businessId)
+        && isValidSettings(incoming(), businessId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+
+      match /parties/{partyId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(partyId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(partyId) && isOwner(businessId)
+          && isValidParty(incoming(), businessId)
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(partyId) && isOwner(businessId)
+          && isValidParty(incoming(), businessId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(partyId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /products/{productId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(productId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(productId) && isOwner(businessId)
+          && isValidProduct(incoming(), businessId)
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(productId) && isOwner(businessId)
+          && isValidProduct(incoming(), businessId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(productId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /attachments/{attachmentId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(attachmentId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(attachmentId) && isOwner(businessId)
+          && isValidAttachment(incoming(), businessId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(attachmentId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /imports/{importId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(importId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(importId) && isOwner(businessId)
+          && isValidImport(incoming(), businessId)
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(importId) && isOwner(businessId)
+          && isValidImport(incoming(), businessId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(importId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /sales/{saleId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(saleId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(saleId) && isOwner(businessId)
+          && isValidSale(incoming(), businessId)
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(saleId) && isOwner(businessId)
+          && isValidSale(incoming(), businessId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(saleId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /payments/{paymentId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(paymentId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(paymentId) && isOwner(businessId)
+          && isValidPayment(incoming(), businessId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(paymentId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /accounts/{accountId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(accountId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(accountId) && isOwner(businessId)
+          && isValidAccount(incoming(), businessId)
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(accountId) && isOwner(businessId)
+          && isValidAccount(incoming(), businessId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(accountId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /transfers/{transferId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(transferId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(transferId) && isOwner(businessId)
+          && isValidTransfer(incoming(), businessId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(transferId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /incomes/{incomeId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(incomeId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(incomeId) && isOwner(businessId)
+          && isValidIncome(incoming(), businessId)
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(incomeId) && isOwner(businessId)
+          && isValidIncome(incoming(), businessId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(incomeId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /expenses/{expenseId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(expenseId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(expenseId) && isOwner(businessId)
+          && isValidExpense(incoming(), businessId)
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(expenseId) && isOwner(businessId)
+          && isValidExpense(incoming(), businessId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(expenseId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /returns/{returnId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(returnId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(returnId) && isOwner(businessId)
+          && isValidReturn(incoming(), businessId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(returnId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /stockAdjustments/{adjId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(adjId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(adjId) && isOwner(businessId)
+          && isValidStockAdjustment(incoming(), businessId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(adjId) && isOwner(businessId) && existing().ownerId == businessId;
+      }
+
+      match /auditLogs/{logId} {
+        allow list: if isOwner(businessId) && resource.data.ownerId == businessId;
+        allow get: if isValidId(logId) && isOwner(businessId) && existing().ownerId == businessId;
+        allow create: if isValidId(logId) && isOwner(businessId)
+          && isValidAuditLog(incoming(), businessId)
+          && incoming().createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

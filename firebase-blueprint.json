@@ -1,0 +1,365 @@
+{
+  "entities": {
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Core business profile, tax mode, invoice configuration, and user preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessName": { "type": "string", "maxLength": 160 },
+        "logoDataUrl": { "type": "string", "maxLength": 350000 },
+        "address": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "panNumber": { "type": "string", "maxLength": 40 },
+        "vatNumber": { "type": "string", "maxLength": 40 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "invoicePrefix": { "type": "string", "maxLength": 20 },
+        "taxMode": { "type": "string", "enum": ["pan", "vat"] },
+        "defaultTaxRate": { "type": "number" },
+        "defaultPaymentMethod": { "type": "string", "maxLength": 40 },
+        "financialYear": { "type": "string", "maxLength": 20 },
+        "allowNegativeStock": { "type": "boolean" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "pinHash": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessName", "taxMode", "currency", "invoicePrefix", "createdAt", "updatedAt"]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Centralized customer, supplier, importer, exporter, or business party.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "contactPerson": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "altPhone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 240 },
+        "panNumber": { "type": "string", "maxLength": 40 },
+        "roles": { "type": "array" },
+        "openingBalance": { "type": "number" },
+        "openingType": { "type": "string", "enum": ["receivable", "payable"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "roles", "openingBalance", "openingType", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory product with weighted average cost and stock levels.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "maxLength": 80 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "modelNumber": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 800 },
+        "unit": { "type": "string", "maxLength": 24 },
+        "purchasePrice": { "type": "number" },
+        "avgCostPrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "quantity": { "type": "number" },
+        "minStockLevel": { "type": "number" },
+        "mainImageId": { "type": "string", "maxLength": 128 },
+        "imageIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "sku", "unit", "purchasePrice", "avgCostPrice", "sellingPrice", "quantity", "minStockLevel", "createdAt", "updatedAt"]
+    },
+    "Attachment": {
+      "title": "Attachment",
+      "description": "Compressed image or document attachment stored separately from core documents.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["product", "import_bill", "sales_bill", "expense_receipt", "income_receipt", "payment_receipt", "other"] },
+        "refId": { "type": "string", "maxLength": 128 },
+        "refLabel": { "type": "string", "maxLength": 160 },
+        "fileName": { "type": "string", "maxLength": 160 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "dataUrl": { "type": "string", "maxLength": 750000 },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "fileName", "mimeType", "dataUrl", "dateAd", "dateBs", "createdAt"]
+    },
+    "ImportBill": {
+      "title": "ImportBill",
+      "description": "Import or purchase bill with landed cost allocation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "billNumber": { "type": "string", "maxLength": 64 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 160 },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "dueDateAd": { "type": "string", "maxLength": 12 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "transportCharge": { "type": "number" },
+        "customsCharge": { "type": "number" },
+        "shippingCharge": { "type": "number" },
+        "otherCharge": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["paid", "partial", "unpaid"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "billNumber", "supplierId", "supplierName", "dateAd", "dateBs", "items", "totalCost", "paidAmount", "dueAmount", "status", "createdAt", "updatedAt"]
+    },
+    "SalesInvoice": {
+      "title": "SalesInvoice",
+      "description": "Sales invoice / customer bill with immutable business and COGS snapshot.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "dueDateAd": { "type": "string", "maxLength": 12 },
+        "taxMode": { "type": "string", "enum": ["pan", "vat"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "additionalCharges": { "type": "number" },
+        "taxRate": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["paid", "partial", "unpaid"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "invoiceNumber", "customerId", "customerName", "dateAd", "dateBs", "taxMode", "items", "grandTotal", "paidAmount", "dueAmount", "status", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Linked payment received or paid.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "direction": { "type": "string", "enum": ["in", "out"] },
+        "partyId": { "type": "string", "maxLength": 128 },
+        "partyName": { "type": "string", "maxLength": 160 },
+        "refType": { "type": "string", "enum": ["sale", "import", "opening", "other"] },
+        "refId": { "type": "string", "maxLength": 128 },
+        "refNumber": { "type": "string", "maxLength": 64 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "method": { "type": "string", "maxLength": 40 },
+        "amount": { "type": "number" },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "direction", "partyId", "accountId", "amount", "dateAd", "dateBs", "createdAt"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Cash or bank account.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["cash", "bank"] },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "accountNumber": { "type": "string", "maxLength": 60 },
+        "openingBalance": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "type", "openingBalance", "createdAt", "updatedAt"]
+    },
+    "Transfer": {
+      "title": "Transfer",
+      "description": "Internal transfer between owned cash/bank accounts.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "fromAccountId": { "type": "string", "maxLength": 128 },
+        "toAccountId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fromAccountId", "toAccountId", "amount", "dateAd", "dateBs", "createdAt"]
+    },
+    "IncomeEntry": {
+      "title": "IncomeEntry",
+      "description": "Standalone non-sales operating income entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "amount": { "type": "number" },
+        "partyName": { "type": "string", "maxLength": 160 },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "description", "amount", "dateAd", "dateBs", "accountId", "createdAt", "updatedAt"]
+    },
+    "ExpenseEntry": {
+      "title": "ExpenseEntry",
+      "description": "Standalone operating expense entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "amount": { "type": "number" },
+        "partyName": { "type": "string", "maxLength": 160 },
+        "billNumber": { "type": "string", "maxLength": 64 },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "description", "amount", "dateAd", "dateBs", "accountId", "createdAt", "updatedAt"]
+    },
+    "ReturnRecord": {
+      "title": "ReturnRecord",
+      "description": "Sales or purchase return record linked to an original bill.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["sales_return", "purchase_return"] },
+        "refId": { "type": "string", "maxLength": 128 },
+        "refNumber": { "type": "string", "maxLength": 64 },
+        "partyId": { "type": "string", "maxLength": 128 },
+        "partyName": { "type": "string", "maxLength": 160 },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "reason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "refId", "partyId", "totalAmount", "dateAd", "dateBs", "createdAt"]
+    },
+    "StockAdjustment": {
+      "title": "StockAdjustment",
+      "description": "Manual inventory quantity adjustment with reason.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "delta": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 240 },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "productId", "delta", "reason", "dateAd", "dateBs", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable revision log for accounting transparency.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 64 },
+        "entityType": { "type": "string", "maxLength": 40 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "dateAd": { "type": "string", "maxLength": 12 },
+        "dateBs": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "entityType", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/businesses/{businessId}": {
+      "schema": "BusinessSettings",
+      "description": "Owner-isolated business profile and settings."
+    },
+    "/businesses/{businessId}/parties/{partyId}": {
+      "schema": "Party",
+      "description": "Centralized customers, suppliers, importers, and exporters."
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": "Product",
+      "description": "Inventory product catalog."
+    },
+    "/businesses/{businessId}/attachments/{attachmentId}": {
+      "schema": "Attachment",
+      "description": "Compressed bill images, receipts, and product photos."
+    },
+    "/businesses/{businessId}/imports/{importId}": {
+      "schema": "ImportBill",
+      "description": "Import and purchase bills."
+    },
+    "/businesses/{businessId}/sales/{saleId}": {
+      "schema": "SalesInvoice",
+      "description": "Sales bills and invoices."
+    },
+    "/businesses/{businessId}/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Customer and supplier payment records."
+    },
+    "/businesses/{businessId}/accounts/{accountId}": {
+      "schema": "Account",
+      "description": "Cash and bank accounts."
+    },
+    "/businesses/{businessId}/transfers/{transferId}": {
+      "schema": "Transfer",
+      "description": "Internal transfers between cash and bank accounts."
+    },
+    "/businesses/{businessId}/incomes/{incomeId}": {
+      "schema": "IncomeEntry",
+      "description": "Non-sales income entries."
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": "ExpenseEntry",
+      "description": "Operating expense entries."
+    },
+    "/businesses/{businessId}/returns/{returnId}": {
+      "schema": "ReturnRecord",
+      "description": "Sales and purchase returns."
+    },
+    "/businesses/{businessId}/stockAdjustments/{adjId}": {
+      "schema": "StockAdjustment",
+      "description": "Manual inventory quantity adjustments."
+    },
+    "/businesses/{businessId}/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Immutable audit trail."
+    }
+  }
+}
